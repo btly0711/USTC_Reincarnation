@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+        <!-- 2. KaTeX 核心 js -->
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+        <!-- 3. 自动渲染扩展（最关键的一行！） -->
+        <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+            onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false},
+                {left: '\\(', right: '\\)', display: false},
+                {left: '\\[', right: '\\]', display: true}
+            ]
+            });">
+        </script>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .collapsible {
+                background-color: #eee;
+                color: #444;
+                cursor: pointer;
+                padding: 18px;
+                width: 100%;
+                border: none;
+                text-align: left;
+                outline: none;
+                font-weight: bold;
+                font-size: 16px;
+                border-top: 1px solid gray;
+            }
+            .collapsible:hover, .collapsible.active {
+                background-color: #ccc;
+            }
+            .content {
+                padding: 0 18px;
+                display: none;
+                overflow: hidden;
+                background-color: #f1f1f1;
+            }
+            .katex-display {
+                text-align: left;
+                margin-left: 1.5em;    /* 或 2em、40px，随你喜欢 */
+                margin-right: auto;
+                width:300px;
+            }
+
+            #header {
+                background-color: #eee;
+                color: #444;
+                font-size: 20px;
+                padding: 18px;
+                width: fit-content;
+                border: none;
+                text-align: left;
+                outline: none;
+                font-weight: bold;
+                margin-bottom: 20px;
+                font-family: sans-serif;
+            }
+
+            .separated {
+                border-top: 4px solid gray;
+            }
+        </style>
+    </head>
+
+<div id="header">点击菜单来展开内容</div>
+
+<h3> USTC-Reincarnation</h3>
+<h3> 帮助页面</h3>
+<a href="index.html" target="_blank">返回主游戏</a>
+<br><br>
+
+<div id="content_blocks">
+    <button type="button" class="collapsible separated">打开方式</button>
+    <div class="content">
+        <p><b>直接双击 <code>index.html</code> 就能玩</b>，不需要本地服务器，
+        也不需要任何构建工具。放到 GitHub Pages 上同样可以直接访问。</p>
+        <p>之所以能这样，是因为本项目用的是<b>普通 <code>&lt;script&gt;</code></b>，
+        不是 ES module：</p>
+        <pre>&lt;script src="src/main.js"&gt;&lt;/script&gt;
+&lt;script src="src/display.js"&gt;&lt;/script&gt;</pre>
+        <p>如果是 <code>&lt;script type="module"&gt;</code> 配 <code>import</code>，
+        浏览器会强制做 CORS 检查，而 <code>file://</code> 的 origin 是
+        <code>null</code>，模块会被拦掉，报
+        <code>blocked by CORS policy</code>，然后
+        <code>prepareGame is not defined</code>。所以这里刻意不用 module。</p>
+        <p>两个 js 之间的共享走全局对象 <code>window.USTC</code>，
+        加载顺序必须是 <code>main.js</code> 在前、<code>display.js</code> 在后
+        （display.js 会往 USTC 上挂渲染函数）。</p>
+    </div>
+
+    <!-- ↓↓↓ 待填充：在这里加 <button class="collapsible">标题</button> + <div class="content">内容</div> -->
+</div>
+
+<script>
+    const btns = document.getElementsByClassName("collapsible");
+    //const content = document.getElementById("content");
+
+    for(let i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", () => {
+            btns[i].classList.toggle("active");
+            const content = btns[i].nextElementSibling;
+            if (content.style.display !== "block"){
+                content.style.display = "block";
+            } else {
+                content.style.display = "none";
+            }
+        });
+    }
+
+    const blocks = document.getElementById("content_blocks");
+    blocks.addEventListener("click", (event) => {
+        if(event.target.classList.contains("collapsible")) {
+            const rect = event.target.nextElementSibling.getBoundingClientRect();
+            const windowHeight = document.documentElement.clientHeight;
+
+            if (rect.top < 0 || rect.bottom > windowHeight) {
+                event.target.nextElementSibling.scrollIntoView({ behavior: 'smooth', block: 'end'});
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<HTML>
+    <head>
+        <meta charset="utf-8">
+        <link rel = "stylesheet" href = "misc/style.css?v=0.19-dev1">
+
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+        <!--favicon-->
+        <link rel="icon" href="misc/favicon.ico" type="image/x-icon">
+
+
+
+        <Title>USTC-Reincarnation</Title>
+
+        <script>
+            // 调试用：URL 里带 ?debug 时，把 JS 报错直接显示在页面顶部（平时不影响任何东西）
+            if (/[?&]debug(=|&|$)/.test(location.search)) {
+                window.addEventListener("error", function (ev) {
+                    var box = document.getElementById("debug_box");
+                    if (!box) {
+                        box = document.createElement("div");
+                        box.id = "debug_box";
+                        box.style.cssText = "position:fixed;left:0;top:0;z-index:999999;"
+                            + "max-width:100%;padding:6px 10px;background:#5b1111;color:#ffd9d9;"
+                            + "font:12px/1.5 monospace;white-space:pre-wrap;";
+                        document.body.appendChild(box);
+                    }
+                    box.textContent += (ev.message || ev.type) + "  @"
+                        + (ev.filename || "").split("/").pop() + ":" + ev.lineno + ":" + ev.colno + "\n";
+                }, true);
+                window.addEventListener("unhandledrejection", function (ev) {
+                    var box = document.getElementById("debug_box");
+                    if (!box) return;
+                    box.textContent += "promise: " + ev.reason + "\n";
+                });
+
+                // 包一层 prepareGame，好把真正的报错（含调用栈）显示出来
+                document.addEventListener("DOMContentLoaded", function () {
+                    if (!window.USTC || !USTC.prepareGame) return;
+                    var orig = USTC.prepareGame;
+                    USTC.prepareGame = function () {
+                        try {
+                            return orig.apply(this, arguments);
+                        } catch (e) {
+                            var box = document.getElementById("debug_box");
+                            if (!box) {
+                                box = document.createElement("div");
+                                box.id = "debug_box";
+                                box.style.cssText = "position:fixed;left:0;top:0;z-index:999999;"
+                                    + "max-width:100%;padding:6px 10px;background:#5b1111;color:#ffd9d9;"
+                                    + "font:12px/1.5 monospace;white-space:pre-wrap;";
+                                document.body.appendChild(box);
+                            }
+                            box.textContent += "prepareGame: " + (e && e.message) + "\n"
+                                + ((e && e.stack) || "").split("\n").slice(0, 6).join("\n") + "\n";
+                            throw e;
+                        }
+                    };
+                });
+            }
+        </script>
+    </head>
+
+    <body onload = "USTC.prepareGame()">
+        <div id = "loading_screen">
+            USTC-Reincarnation<br>
+            加载中...<br>
+            (如果在这个界面停得太久，可能代表出了严重问题!)
+        </div>
+        <div id="global_content">
+            <!-- 顶栏：左边是全局时间 / 流速 / 暂停 / 期末倒计时，右边是资源四项 + 智力条 -->
+            <div id="top_bar">
+                <div id="overall_satistics">
+                    <span id="time_cur">大一 2027-07-01 00时</span>
+                    <span class="top_sep">·</span>
+                    <span id="rebirth_count_line">第1周目</span>
+                    <span class="top_sep">·</span>
+                    <span class="top_spd">流速 <span id="time_spd">6 分钟/秒</span></span>
+                    <span id="pause_button" onclick="USTC.toggle_pause()">暂停</span>
+                    <!-- 距离期末考试还有几天；毕业之后整行隐藏 -->
+                    <span id="exam_countdown_line">
+                        <span id="exam_countdown">距离 大一 期末考试还有 365 天</span>
+                    </span>
+                </div>
+                <div id="top_resources">
+                    <!-- 限时道具效果（咖啡/褪黑素等）：display.js 的 render_buffs 生成 -->
+                    <div id="buff_bar"></div>
+                    <!-- 资源四项（科气值 / 精力 / 情绪 / 压力）：stats.js 按 USTC_DATA.RESOURCES 生成 -->
+                    <div id="resource_rows"></div>
+                    <!-- 智力：数值 + 经验条（满一格 +1），stats.js 的 build_intel_bar 生成 -->
+                    <div id="intel_panel"></div>
+                </div>
+            </div>
+            <!-- 主体：左导航 / 中间主视图 / 右侧栏（状态 + 选中课程详情） -->
+            <div id="body_row">
+            <div id="left_row_content">
+                <div id="tab_change_buttons">
+                    <div id="family_button" class="tab_button" onclick="USTC.change_tab('family')">
+                        课程
+                    </div>
+                    <div id="exam_button" class="tab_button" onclick="USTC.change_tab('exam')">
+                        考试
+                    </div>
+                    <div id="work_button" class="tab_button" onclick="USTC.change_tab('work')">
+                        商城
+                    </div>
+                    <div id="upgrade_button" class="tab_button" onclick="USTC.change_tab('upgrade')">
+                        升级
+                    </div>
+                    <div id="settings_button" class="tab_button" onclick="USTC.change_tab('settings')">
+                        设置
+                    </div>
+                </div>
+            </div>
+            <div id="main_content">
+                <!-- 说话空间：逐字文本从这里居中开始，向两边展开（text.js 负责）。
+                     放在所有选项卡之上，任何页面都能看到。 -->
+                <div id="course_text" class="course_text"></div>
+                <div id="family_content" style="display:none">
+                    <!-- 课程图由 courseview.js 生成（借自 Preview 的卡片视图）；
+                         说话用的 #course_text 已移到 #main_content 顶部，所有选项卡共用 -->
+                    <div id="course_board"></div>
+                </div>
+                <div id="exam_content" style="display:none">
+                    <div id="exam_page_head">
+                        <span id="exam_cur_year">大一学年</span>
+                        &nbsp;|&nbsp; 目前总GPA : <span id="exam_total_gpa">N/A</span>
+                        &nbsp;|&nbsp; 不及格学分 : <span id="exam_fail_pts">0</span>
+                    </div>
+                    <!-- 每个学年一张表，由 display.js 的 renderExam() 动态生成（最多 4 张，2×2） -->
+                    <div id="exam_container"></div>
+                </div>
+                <div id="work_content" style="display:none">
+                    <div id="shop_intro">
+                        本页所有物品都用【科气值 kq】购买：住宿与食物按天预付（1 天 / 7 天 / 30 天，同档累加、到期作废），消耗品与一次性物品：背包里没有就只买进背包，背包里已有就买下立即使用；买完回【课程】页，课程图下方那条背包里点它使用。升级见左侧【升级】页。
+                    </div>
+                    <!-- 商品由 display.js 的 loadWork() 按 DORM_TIERS / FOOD_TIERS / ITEM_TIERS 生成 -->
+                    <div class="shop_title">住宿类</div>
+                    <div id="shop_board_dorm"></div>
+                    <div class="shop_title">食物类</div>
+                    <div id="shop_board_food"></div>
+                    <div class="shop_title">消耗品与一次性物品（买进背包，回课程页使用）</div>
+                    <div id="shop_board_use"></div>
+                </div>
+                <div id="settings_content" style="display:none">
+                    <div id="format_switch" class="settings_button" onclick="USTC.switch_format()">
+                        计数法 <span id="format_chosen"></span><br>
+                    </div>
+                    显示例子 : <span id="format_eg"></span>
+                    <a id="changelog" class="settings_button" href="misc/changelog.html">
+                        <span id="cur_version"></span> / 更新日志
+                    </a>
+                    <a id="help" class="settings_button" href="help.html">
+                        帮助 / 信息
+                    </a>
+
+                    <div id="manual_save" class="settings_button" onclick="USTC.save_to_local()">
+                        手动保存游戏
+                    </div>
+                    <div id="hard_reset" class="settings_button" onclick="USTC.hard_reset()" style="color:red">
+                        ⚠硬重置⚠
+                    </div>
+                    <label id="load_file" class="settings_button">
+                        导入存档文件
+                        <input type="file" id="load-file-input" accept=".txt" hidden>
+                    </label>
+                    <div id="save_file" class="settings_button" onclick="USTC.save_to_file()">
+                        导出存档文件
+                    </div>
+                    <div id="quit_school" class="settings_button" onclick="USTC.quit_school()" style="color:#FFE9A8">
+                        主动退学
+                    </div>
+                </div>
+                <div id="upgrade_content" style="display:none">
+                    <div id="upgrade_intro">
+                        用【科气值 kq】购买永久能力：价格逐级上涨，效果一直生效（跨学年，不跨轮回）。
+                    </div>
+                    <!-- 升级列表由 display.js 的 loadUpgrade() 按 UPGRADES 生成 -->
+                    <div id="upgrade_board"></div>
+                </div>
+            </div>
+            <div id="tps_autosave">
+                <span id="tps_monitor">TPS:50.0(20.00)</span><br>
+                自动保存:<span id="autosave_monitor">0.00</span>s / 30s
+            </div>
+            <div id="right_row_content">
+                <!-- 状态栏：判定逻辑在 stats.js 的 status_list() -->
+                <div id="status_board"></div>
+                <!-- 选中课程的详情：courseview.js 会把 .course_detail 塞进这里 -->
+                <div id="course_detail_host"></div>
+            </div>
+            </div><!-- /#body_row -->
+        </div>
+
+        <!-- 休息 / 冥想 / 昏迷 的睡觉界面：黑屏 + 一个大圆环 + 三个 Z + 圆环进度（精力百分比） -->
+        <div id="rest_overlay">
+            <div class="rest_ring">
+                <div class="rest_ring_fill" id="rest_fill"></div>
+                <div class="rest_ring_hole">
+                    <div class="rest_bar"><div class="rest_bar_fill" id="rest_bar_fill"></div></div>
+                    <div class="rest_inner" id="rest_inner"></div>
+                    <div class="rest_zzz"><span>Z</span><span>Z</span><span>Z</span></div>
+                </div>
+            </div>
+            <div class="rest_pct" id="rest_pct">0%</div>
+            <div class="rest_hint" id="rest_hint">精力回满后自动醒来</div>
+        </div>
+
+        <!-- 普通 <script>，不是 module：双击 index.html 即可运行，GitHub Pages 同样可用。
+             data.js 只放数据；main.js 必须在 display.js 之前（display.js 往 USTC 上挂渲染函数）；
+             text.js 是顶部逐字文本的通用框架，谁先加载都行，放在 main.js 后面。
+             stats.js / courseview.js 在 display.js 之后（会用到 format_number 之类的工具）。
+             ?v= 是防缓存用的：改了 js 之后把版本号改一下，免得浏览器还在跑旧代码。 -->
+        <script src="src/events.js?v=0.19-dev1"></script>
+        <script src="src/data.js?v=0.19-dev1"></script>
+        <script src="src/main.js?v=0.19-dev1"></script>
+        <script src="src/text.js?v=0.19-dev1"></script>
+        <script src="src/effects.js?v=0.19-dev1"></script>
+    <script src="src/story.js?v=0.19-dev1"></script>
+        <script src="src/display.js?v=0.19-dev1"></script>
+        <script src="src/stats.js?v=0.19-dev1"></script>
+        <script src="src/courseview.js?v=0.19-dev1"></script>
+        <!-- 开发工具（右下角 DEV 面板）。不想要了直接删掉这一行即可。 -->
+        <script src="src/devtool.js?v=0.19-dev1"></script>
+        <!-- 开始界面（开场演出）。不想要了直接删掉这一行即可；临时跳过可用 index.html?nowelcome -->
+        <script src="src/welcome.js?v=0.19-dev1"></script>
+        </body>
+</HTML>

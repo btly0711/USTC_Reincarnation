@@ -1,0 +1,2071 @@
+body{
+    background-color: #232323;
+    color:aliceblue;
+}
+
+#loading_screen {
+    visibility: visible;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-size: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #232323;
+}
+#left_row_content{
+    width:16%;
+    height:100%;
+    position:absolute;
+    border-right:5px solid white;
+}
+/*左上角的暂停按钮（放在流速下面，做小一点）*/
+#pause_button{
+    display:inline-block;
+    margin-top:6px;
+    padding:1px 12px;
+    font-size:13px;
+    line-height:18px;
+    font-weight:bold;
+    text-align:center;
+    background-color:#656565;
+    border:1px solid white;
+    border-radius:3px;
+    cursor:pointer;
+    user-select:none;
+    transition:transform 0.15s ease;
+}
+#pause_button:hover{
+    transform:scale(1.08);
+}
+/*暂停中：按钮变色，主区域变暗*/
+#pause_button.paused{
+    background-color:#8a6d3b;
+    color:#FFE9A8;
+    border-color:#FFE9A8;
+}
+#main_content.paused_dim{
+    opacity:0.45;
+}
+#right_row_content{
+    width:16%;
+    height:100%;
+    position:absolute;
+    top:0px;
+    right:0px;
+    border-left:5px solid white;
+    background-color: #303030;
+}
+#resource_title{
+    font-size:24px;
+    font-weight:bold;
+    text-align:center;
+    padding:8px 0px;
+    border-bottom:2px solid white;
+}
+/*资源行：用 flex 分左右两栏，不用 float。
+   之前用 float 时，科气值那一行里嵌套的块级内容没法浮动，
+   导致下一行的 float 被拉到上一行里，版式整个错乱。*/
+.resource_line{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+    padding:6px 10px;
+    font-weight:bold;
+    font-size:16px;
+}
+/*资源的小字副行（两个乘区）*/
+.resource_line.resource_sub{
+    padding-top:0px;
+    padding-bottom:2px;
+    font-size:13px;
+    font-weight:normal;
+}
+.resource_line.resource_sub .resource_name{
+    color:#cccccc;
+}
+.resource_name{
+    color:aliceblue;
+}
+.resource_value{
+    text-align:right;
+    white-space:nowrap;
+}
+/*科气值：蓝色字体*/
+.kq_value{
+    color:#6FAEE4;
+}
+/*净流入为负：红色（优先级要高于继承来的蓝色）*/
+#res_kq_rate.negative{
+    color:#FF6B6B;
+}
+#main_content{
+    left:18%;
+    position:relative;
+    width:64%;
+    height:100%;
+}
+#tab_change_buttons{
+    width:100%;
+    top:30%;
+    height:70%;
+    position:absolute;
+    border-top:5px solid white;
+    background-color: #303030;
+}
+.tab_button{
+    width:100%;
+    height:50px;
+    position:relative;
+    border:2px solid white;
+    justify-content: center;
+    align-items: center;
+    font-weight:bold;
+    text-align:right;
+    font-size:30px;
+    transition:transform 0.2s ease;
+}
+.tab_button:hover{
+    transform:scale(1.1);
+}
+.tab_button_active{
+    height:41px;
+    border-bottom:12px solid white;
+    background-color: #656565;
+}
+.settings_button{
+    width:150px;
+    height:60px;
+    position:relative;
+    border:2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight:bold;
+    text-align:center;
+    font-size:18px;
+    transition:transform 0.2s ease;
+    background-color: #656565;
+    color:aliceblue;
+}
+.settings_button:hover{
+    transform:scale(1.1);
+}
+#changelog{
+    position:absolute;
+    top:0px;
+    left:180px;
+}
+#help{
+    position:absolute;
+    top:0px;
+    left:360px;
+}
+#tps_autosave{
+    text-align: right;
+    bottom:0px;
+    right:0px;
+    position:fixed;
+    z-index:9999;
+    padding:2px 6px;
+    background-color:rgba(0,0,0,0.65);
+    border:1px solid #888;
+    border-right:none;
+    border-bottom:none;
+    font-size:12px;
+    pointer-events:none;
+}
+#manual_save{
+    position:absolute;
+    top:90px;
+    left:0px;
+}
+#hard_reset{
+    position:absolute;
+    top:90px;
+    left:180px;
+    background-color:pink;
+}
+#load_file{
+    position:absolute;
+    top:180px;
+    left:0px;
+}
+#save_file{
+    position:absolute;
+    top:180px;
+    left:180px;
+}
+#quit_school{
+    position:absolute;
+    top:270px;
+    left:0px;
+}
+
+/* ============================================================
+   轮回页
+   ============================================================ */
+/*【轮回】选项卡：文字和描边都用 #FFE9A8*/
+#run_button{
+    color:#FFE9A8;
+    border-color:#FFE9A8;
+}
+/*选中时底部那条粗边也保持同色*/
+#run_button.tab_button_active{
+    border-bottom-color:#FFE9A8;
+}
+/*修业状态下置灰、点不进去（颜色仍是 #FFE9A8，只降透明度）*/
+#run_button.tab_button_disabled{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+#run_button.tab_button_disabled:hover{
+    transform:none;
+}
+
+#run_page{
+    padding:16px 10px;
+    font-size:18px;
+    line-height:2.2;
+}
+/*页面抬头做成一个诱人的大红按钮（暂时没有点击事件）*/
+#run_page_head{
+    display:block;
+    width:min(360px, 80%);
+    margin:10px auto 22px;
+    padding:16px 0px;
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    letter-spacing:0.35em;
+    line-height:1.2;
+    color:#ffffff;
+    background:linear-gradient(180deg, #ff5f5f 0%, #c31414 100%);
+    border:3px solid #ffd0d0;
+    border-radius:10px;
+    box-shadow:0 0 18px rgba(255,60,60,0.55), inset 0 -4px 0 rgba(0,0,0,0.25);
+    text-shadow:0 2px 3px rgba(0,0,0,0.5);
+    cursor:pointer;
+    user-select:none;
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+}
+#run_page_head:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 26px rgba(255,80,80,0.85), inset 0 -4px 0 rgba(0,0,0,0.25);
+}
+#run_page_head:active{
+    transform:scale(0.98);
+}
+.run_line{
+    font-weight:bold;
+}
+#run_status{
+    color:#FFE9A8;
+}
+/*轮回系数：和GPA一样用金色，方便和资源栏的蓝/红区分*/
+#run_mult{
+    color:#FFD700;
+}
+/*轮回系数的说明*/
+.run_note{
+    margin-top:14px;
+    max-width:640px;
+    font-size:14px;
+    font-weight:normal;
+    line-height:1.7;
+    color:#cccccc;
+}
+
+/* ============================================================
+   通用按钮 / 表格样式（供后续内容使用）
+   ============================================================ */
+.custom_button{
+    width:150px;
+    height:60px;
+    position:relative;
+    border:2px solid white;
+    display: block;
+    justify-content: center;
+    align-items: center;
+    font-weight:bold;
+    text-align:center;
+    font-size:18px;
+    transition:transform 0.2s ease;
+    background-color: #656565;
+}
+.custom_button:hover{
+    transform:scale(1.1);
+}
+.list_header {
+    border: 2px solid white;
+    text-align: center;
+    font-weight: bold;
+}
+.list_cell {
+    border: 1px solid white;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ============================================================
+   课程表（级联表）
+   行内是 grid，列宽用变量统一，表头/小节/数据行共用同一套列
+   ============================================================ */
+#course_board{
+    margin:10px;
+    /*7 列：学分 课程名 等级 经验 速度 效果 轮回加成
+      为了塞下最后一列，课程名压到 80px（最多 5 个字），各列 padding 也收紧*/
+    --cols: 48px 80px 52px minmax(140px,1fr) 84px minmax(150px,1.1fr) 76px;
+}
+.course_head,
+.course_row{
+    display:grid;
+    grid-template-columns: var(--cols);
+    align-items:center;
+    gap:6px;
+}
+.course_head{
+    border:2px solid white;
+    background-color: #656565;
+    font-weight:bold;
+    text-align:center;
+}
+.course_head > span{
+    padding:4px 2px;
+    border-right:1px solid white;
+}
+.course_head > span:last-child{
+    border-right:none;
+}
+/*小节行：板块名单独占一行*/
+.course_section_row{
+    display:block;
+    border:2px solid white;
+    border-top:none;
+    background-color: #454545;
+    font-weight:bold;
+    font-size:17px;
+    text-align:center;
+    padding:3px 0px;
+}
+.course_row{
+    border:1px solid white;
+    border-top:none;
+    padding:3px 4px;
+    cursor:pointer;
+    font-size:15px;
+}
+.course_row:hover{
+    background-color: #3a3a3a;
+}
+.course_row.selected{
+    background-color: #4a5f7a;
+    box-shadow: inset 0 0 0 2px #6FAEE4;
+}
+/*未解锁：变暗，并且不可点*/
+.course_row.locked{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+.course_row.locked:hover{
+    background-color: transparent;
+}
+/*学分：蓝方块，内容是 学年:学分，两个数字颜色不同、加粗稍大*/
+.course_pts_box{
+    display:inline-block;
+    width:46px;
+    padding:2px 0px;
+    background-color:#6FAEE4;
+    color:black;
+    font-weight:900;
+    font-size:15px;
+    letter-spacing:0;
+    text-align:center;
+    border-radius:3px;
+    white-space:nowrap;
+}
+/*学年：暗红*/
+.pts_year{
+    color:#8b1d1d;
+    font-weight:900;
+}
+/*学分：深蓝*/
+.pts_credit{
+    color:#0b2b47;
+    font-weight:900;
+}
+.course_name{
+    font-weight:bold;
+}
+.course_lv{
+    text-align:center;
+    font-weight:bold;
+    color:#EBFFEF;
+}
+/*经验条：填充 + 条内文字（目前经验/需要经验）*/
+.course_bar{
+    position:relative;
+    display:block;
+    height:18px;
+    background-color:#1b1b1b;
+    border:1px solid white;
+    overflow:hidden;
+}
+.course_bar_fill{
+    position:absolute;
+    left:0px;
+    top:0px;
+    height:100%;
+    background-color:#6FAEE4;
+}
+.course_bar_text{
+    position:relative;
+    display:block;
+    text-align:center;
+    font-size:12px;
+    line-height:18px;
+    color:white;
+    text-shadow:0px 0px 2px black;
+}
+.course_rate{
+    text-align:right;
+    color:#EBFFEF;
+}
+/*效果列：整行较宽，字号小一点*/
+.course_effect{
+    color:#C4FFD0;
+    font-size:13px;
+    font-weight:normal;
+    overflow:hidden;
+}
+/*轮回加成：还没有轮回过时是暗的 [-]*/
+.course_reb{
+    text-align:center;
+    font-weight:bold;
+    font-size:14px;
+    color:#FFD700;
+}
+.course_reb.none{
+    color:#777777;
+    font-weight:normal;
+}
+/* ============================================================
+   考试页
+   ============================================================ */
+/*页面抬头：当前学年 + 目前总GPA*/
+#exam_page_head{
+    padding:12px 10px 0px;
+    font-size:20px;
+    font-weight:bold;
+}
+#exam_cur_year{
+    color:#EBFFEF;
+}
+/*总GPA用金色，和科气值（蓝）区分开*/
+#exam_total_gpa{
+    color:#FFD700;
+}
+/*不及格学分：纯红*/
+#exam_fail_pts{
+    color:#ff0000;
+}
+/*容器是 2×2 网格：现在只放 1 张表，其余位置留给以后的 3 个学年。
+  用 min-height 把空间先占住，后面加表时不会把版面顶得乱跳。*/
+#exam_container{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:16px;
+    padding:10px;
+    align-content:start;
+    min-height:55vh;
+}
+.exam_board{
+    border:2px solid white;
+    background-color:#2b2b2b;
+    align-self:start;
+}
+.exam_head{
+    padding:8px 6px;
+    font-size:17px;
+    font-weight:bold;
+    text-align:center;
+    color:#EBFFEF;
+    border-bottom:2px solid white;
+}
+/*学分 | 学科 | 评价 | 目前等级/下一评价需要等级*/
+.exam_grid{
+    display:grid;
+    grid-template-columns:52px minmax(60px,1fr) 76px 168px;
+    gap:6px;
+    align-items:center;
+}
+.exam_head_row{
+    background-color:#656565;
+    font-weight:bold;
+    text-align:center;
+    font-size:13px;
+    padding:5px 6px;
+}
+.exam_row{
+    border-top:1px solid #666;
+    padding:5px 6px;
+    font-size:15px;
+}
+.exam_name{
+    font-weight:bold;
+}
+.exam_grade{
+    text-align:center;
+    font-weight:bold;
+}
+/*绩点用金色，和科气值（蓝）区分*/
+.exam_gpa{
+    color:#FFD700;
+    font-weight:bold;
+}
+.exam_lv{
+    text-align:center;
+    font-size:13px;
+    color:#dddddd;
+}
+/*左上角的期末考试倒计时*/
+#exam_countdown_line{
+    margin-top:6px;
+    font-size:13px;
+    font-weight:bold;
+    color:#FFE9A8;
+}
+/*第X轮回（放在流速上面一行）*/
+#rebirth_count_line{
+    margin-top:2px;
+    font-size:13px;
+    font-weight:bold;
+    color:#FFD700;
+}
+/* ============================================================
+   商城
+   ============================================================ */
+/*页面开头的说明行*/
+#shop_intro{
+    margin:10px 10px 0px;
+    padding:8px 10px;
+    font-size:13px;
+    color:#cccccc;
+    background-color:#2b2b2b;
+    border-left:4px solid #6FAEE4;
+}
+/* ============================================================
+   商城
+   ============================================================ */
+/*类别小标题*/
+.shop_title{
+    margin:14px 10px 0px;
+    padding-bottom:4px;
+    font-size:16px;
+    font-weight:bold;
+    color:#EBFFEF;
+    border-bottom:1px solid #888;
+}
+#shop_board_dorm,
+#shop_board_food,
+#shop_board_item{
+    margin:6px 10px;
+}
+/*其他类：4 列（价格 / 商品 / 状态 / 说明）*/
+.item_head,
+.item_row{
+    display:grid;
+    grid-template-columns: 80px 110px 70px minmax(220px,1fr);
+    align-items:center;
+    gap:8px;
+}
+.item_head{
+    border:2px solid white;
+    background-color:#656565;
+    font-weight:bold;
+    text-align:center;
+}
+.item_head > span{
+    padding:5px 4px;
+    border-right:1px solid white;
+}
+.item_head > span:last-child{
+    border-right:none;
+}
+.item_row{
+    border:1px solid white;
+    border-top:none;
+    padding:5px 6px;
+    font-size:15px;
+    cursor:pointer;
+}
+.item_row:hover{
+    background-color:#3a3a3a;
+}
+.item_row.locked{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+.item_row.locked:hover{
+    background-color:transparent;
+}
+.item_row.owned{
+    background-color:#3d5a3d;
+    cursor:default;
+}
+.item_state{
+    text-align:center;
+    font-weight:bold;
+    font-size:13px;
+    color:#EBFFEF;
+}
+.shop_head,
+.shop_row{
+    display:grid;
+    grid-template-columns: 62px 100px 88px minmax(150px,1fr);
+    align-items:center;
+    gap:8px;
+}
+.shop_head{
+    border:2px solid white;
+    background-color:#656565;
+    font-weight:bold;
+    text-align:center;
+}
+.shop_head > span{
+    padding:5px 4px;
+    border-right:1px solid white;
+}
+.shop_head > span:last-child{
+    border-right:none;
+}
+.shop_row{
+    border:1px solid white;
+    border-top:none;
+    padding:5px 6px;
+    font-size:15px;
+    cursor:pointer;
+}
+.shop_row:hover{
+    background-color:#3a3a3a;
+}
+.shop_row.selected{
+    background-color:#4a5f7a;
+    box-shadow: inset 0 0 0 2px #6FAEE4;
+}
+.shop_row.locked{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+.shop_row.locked:hover{
+    background-color: transparent;
+}
+/*价格：与课程学分方块同一套蓝底黑字*/
+.shop_price{
+    display:inline-block;
+    width:60px;
+    padding:2px 0px;
+    background-color:#6FAEE4;
+    color:black;
+    font-weight:bold;
+    text-align:center;
+    border-radius:3px;
+}
+.shop_unlock{
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    color:#C4FFD0;
+}
+.shop_note{
+    font-size:12px;
+    font-weight:normal;
+    color:#cccccc;
+}
+
+/* ============================================================
+   V0.15：课程图（借自 Preview）+ 选课页 + 资源栏 8 项 + 状态栏
+   ============================================================ */
+
+/* ---------- 右侧资源栏 ---------- */
+#resource_rows{
+    margin-top:4px;
+}
+.res_row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:baseline;
+    column-gap:8px;
+    padding:3px 0;
+    border-bottom:1px solid #2c2c2c;
+}
+.res_name{
+    font-size:14px;
+    color:#d8d8d8;
+}
+.res_value{
+    font-size:16px;
+    font-weight:bold;
+    text-align:right;
+    color:aliceblue;
+}
+.res_rate{
+    grid-column:2;
+    font-size:11px;
+    text-align:right;
+    color:#8a8a8a;
+    min-height:0;
+}
+.res_rate:empty{display:none;}
+.res_kq .res_value{color:#6FAEE4;}
+.res_int .res_value{color:#B7A6FF;}
+.res_en  .res_value{color:#7FE0A8;}
+.res_st  .res_value{color:#FF9B7A;}
+.res_mo  .res_value{color:#FFD37A;}
+.res_sa  .res_value{color:#9FE3FF;}
+.res_dr  .res_value{color:#FFE9A8;}
+.res_he  .res_value{color:#FF9AA8;}
+
+/* ---------- 状态栏（资源栏下面的壳） ---------- */
+#status_board{
+    margin-top:14px;
+    padding-top:8px;
+    border-top:2px solid #3a3a3a;
+}
+.status_head{
+    font-size:15px;
+    font-weight:bold;
+    color:#cfcfcf;
+    margin-bottom:6px;
+}
+.status_mode{
+	display:none;
+    font-size:12px;
+    color:#9fd0f0;
+    margin-bottom:6px;
+    line-height:1.5;
+}
+.status_list{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:3px;
+}
+/* 一个状态一行，只写名字；悬停看描述 */
+.status_row{
+    position:relative;
+    display:inline-block;
+    padding:1px 8px;
+    border-radius:3px;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    white-space:nowrap;
+    cursor:default;
+    /* 出现 / 消失 / 换色都留 0.3s，不要瞬切 */
+    opacity:0;
+    transform:translateY(-2px);
+    transition:opacity .18s ease, transform .18s ease, color .18s ease, background-color .18s ease;
+}
+.status_row.on{opacity:1;transform:translateY(0);}
+.status_row .status_name{
+    position:relative;
+    z-index:1;
+    transition:opacity .15s ease;
+}
+/* 普通 / 正面状态：蓝色 */
+.status_row.st_good{color:#5FA8F5;background:rgba(95,168,245,.10);}
+/* 负面状态分级：1 黄 / 2 橙 / 3 红 / 4 红 + 抖一次 + 尖锥 */
+.status_row.st_lv1{color:#FFD23F;background:rgba(255,210,63,.10);}
+.status_row.st_lv2{color:#FF9F1C;background:rgba(255,159,28,.12);}
+.status_row.st_lv3{color:#FF4D4D;background:rgba(255,77,77,.12);}
+.status_row.st_lv4{
+    color:#FF2D2D;
+    background:rgba(255,45,45,.16);
+    animation:st_shake 1.6s ease-in-out infinite;
+    /* 相位由 stats.js 写进来：后出现的红状态会跟已有的对齐到同一个节拍 */
+    animation-delay:var(--shk_delay, 0ms);
+}
+/* 4 级：名字右边一枚朝外的红色尖锥，由柔到亮过渡到背景，和文字同频闪烁（0 → 0.6） */
+.status_row.st_lv4::after{
+    content:"";
+    position:absolute;
+    left:100%;
+    top:50%;
+    margin-left:3px;
+    width:22px;
+    height:16px;
+    transform:translateY(-50%);
+    background:linear-gradient(90deg,
+        rgba(255,45,45,0) 0%,
+        rgba(255,45,45,.22) 38%,
+        rgba(255,45,45,.62) 70%,
+        rgba(255,45,45,.95) 100%);
+    clip-path:polygon(0 6%, 100% 50%, 0 94%);
+    filter:drop-shadow(0 0 5px rgba(255,45,45,.35));
+    opacity:0;
+    animation:st_spike 1.6s ease-in-out infinite;
+    animation-delay:var(--shk_delay, 0ms);
+    pointer-events:none;
+}
+/* 只左右抖一次，1 秒内完成，之后保持静止 */
+/*@keyframes st_shake{
+//    0%{transform:translateX(0);}
+//    12%{transform:translateX(-2px);}
+//    26%{transform:translateX(2px);}
+//    40%{transform:translateX(-1.4px);}
+//    54%{transform:translateX(1.4px);}
+//    68%{transform:translateX(-.7px);}
+//    82%{transform:translateX(.7px);}
+//    100%{transform:translateX(0);}
+//}
+*/
+@keyframes st_shake{
+    0%{transform:translateX(0);}
+    50%{transform:translateX(5px);}
+    //26%{transform:translateX(3px);}
+    /*40%{transform:translateX(-2.2px);}
+    //54%{transform:translateX(2.2px);}
+    //68%{transform:translateX(-1.1px);}
+    82%{transform:translateX(1.1px);}*/
+    100%{transform:translateX(0);}
+}
+@keyframes st_spike{
+    0%{opacity:0;}
+    45%{opacity:.6;}
+    100%{opacity:0;}
+}
+.status_chip{
+    font-size:11px;
+    padding:1px 6px;
+    border-radius:9px;
+    border:1px solid #4a4a4a;
+    color:#dcdcdc;
+    background:#2a2a2a;
+}
+.status_chip.st_empty{color:#9a9a9a;border-style:dashed;}
+/* 状态描述悬浮框 */
+.status_tip_box{
+    position:fixed;
+    z-index:9500;
+    max-width:260px;
+    padding:7px 10px;
+    border:1px solid #4a4a4a;
+    border-radius:6px;
+    background:#141414;
+    color:#dcdcdc;
+    font-size:12px;
+    line-height:1.5;
+    white-space:pre-line;
+    box-shadow:0 6px 18px rgba(0,0,0,.55);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .12s;
+}
+.status_tip_box.on{opacity:1;}
+
+/* ---------- 课程图 ---------- */
+.course_map_tools{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+}
+.map_reset{
+    font-family:inherit;
+    font-size:12px;
+    color:#dcdcdc;
+    background:#2b3138;
+    border:1px solid #4a5560;
+    border-radius:4px;
+    padding:3px 9px;
+    cursor:pointer;
+}
+.map_reset:hover{background:#39414a;}
+.map_hint{
+    font-size:12px;
+    color:#8b97a5;
+}
+/* ---- 课程图（复刻 Preview 的卡片设计） ---- */
+.course_viewport{
+    position:relative;
+    overflow:hidden;
+    height:clamp(420px,62vh,720px);
+    border:1px solid #65748b;
+    border-radius:9px;
+    background-color:#184b7d;
+    touch-action:none;
+    cursor:grab;
+}
+/* 背景里居中一枚半透明校徽（同 Preview） */
+.course_viewport::before{
+    content:"";
+    position:absolute;
+    width:min(74%, 500px);
+    aspect-ratio:1;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    border-radius:50%;
+    background:url("ustc-crest-blue.jpg") right bottom / 102.25% auto no-repeat;
+    filter:grayscale(1) invert(1);
+    mix-blend-mode:screen;
+    opacity:.52;
+    pointer-events:none;
+}
+.course_viewport:active,.course_viewport.panning{cursor:grabbing;}
+.course_world{
+    position:absolute;
+    inset:0;
+    transform-origin:0 0;
+}
+.course_edges{
+    position:absolute;
+    left:0;
+    top:0;
+    overflow:visible;
+    pointer-events:none;
+}
+.course_edges path{
+    fill:none;
+    stroke:#91a3ba;
+    stroke-width:2;
+}
+.course_card{
+    position:absolute;
+    box-sizing:border-box;
+    width:100px;
+    height:100px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:3px;
+    padding:19px 7px 10px;
+    border:2px solid var(--card-border, #71869e);
+    border-radius:10px;
+    color:#eef5fc;
+    background:var(--card-background, #263243);
+    cursor:pointer;
+    font:inherit;
+    overflow:hidden;
+}
+.course_card:hover{filter:brightness(1.12);}
+.course_card .card_name{
+    font-size:15px;
+    font-weight:650;
+    line-height:1.15;
+    text-align:center;
+    max-height:2.3em;
+    overflow:hidden;
+}
+.course_card .card_grade{
+    font-size:13px;
+    font-weight:700;
+}
+.course_card .card_grade:empty{display:none;}
+.course_card .card_state{
+    font-size:11px;
+    color:#83e9ef;
+    white-space:nowrap;
+    overflow:hidden;
+    max-width:100%;
+    text-overflow:ellipsis;
+}
+.course_card .card_track{
+    position:absolute;
+    inset:auto 9px 7px;
+    height:4px;
+    border-radius:3px;
+    background:#101723;
+    overflow:hidden;
+}
+.course_card .card_track span{
+    display:block;
+    height:100%;
+    width:0;
+    background:#7ba4d4;
+    transition:width .1s linear;
+}
+.course_card.selected{box-shadow:0 0 0 2px #6de4ed, 0 0 14px #5ec7d04d;}
+.course_card.selected .card_track span{background:#73e4ec;}
+.course_card.blocked{
+    border-style:dashed;
+    opacity:.6;
+    cursor:not-allowed;
+}
+/* ---------- 选课界面：只有三种颜色 ---------- */
+/* 学过（绿）/ 这次选定（蓝）/ 未学（灰） */
+.course_view_pick .course_card.state_passed{
+    --card-border:#5fcf8e;
+    --card-background:#1d3b2b;
+    color:#d6f5e3;
+}
+.course_view_pick .course_card.state_passed .card_state{color:#8fe6b4;}
+.course_view_pick .course_card.state_picked{
+    --card-border:#63bdf0;
+    --card-background:#1e3a55;
+    color:#e2f2ff;
+    box-shadow:0 0 0 2px #63bdf0, 0 0 14px #5eb0e044;
+}
+.course_view_pick .course_card.state_picked .card_state{color:#8fd4ff;}
+.course_view_pick .course_card.state_unlearned{
+    --card-border:#5b6673;
+    --card-background:#232830;
+    color:#c2cad5;
+}
+.course_view_pick .course_card.state_unlearned .card_state{color:#9aa5b3;}
+/* ---------- 学习开关 ---------- */
+.course_study_bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:8px 0 6px;
+}
+.study_toggle{
+    font-family:inherit;
+    font-size:14px;
+    font-weight:650;
+    color:#dff3ff;
+    background:#2f5d7c;
+    border:1px solid #6fb4dc;
+    border-radius:6px;
+    padding:6px 18px;
+    cursor:pointer;
+}
+.study_toggle:hover{background:#3a7299;}
+.study_toggle.on{
+    background:#7c3038;
+    border-color:#e08a94;
+    color:#ffe3e6;
+}
+.study_toggle.on:hover{background:#94404a;}
+.study_toggle:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+.study_now{
+    font-size:12px;
+    color:#93a1b2;
+}
+.course_card:focus-visible{outline:2px solid white; outline-offset:4px;}
+/* 按评级换边框与底色（和 Preview 一致） */
+.course_card[data-grade-band="f"]{--card-border:#9099a6;--card-background:#333943;}
+.course_card[data-grade-band="d"]{--card-border:#78acf0;--card-background:#203b60;}
+.course_card[data-grade-band="c"]{--card-border:#70d397;--card-background:#204637;}
+.course_card[data-grade-band="b"]{--card-border:#eac762;--card-background:#544622;}
+.course_card[data-grade-band="a-minus"]{--card-border:#f5808d;--card-background:#632e3a;}
+.course_card[data-grade-band="a"]{--card-border:#c797f5;--card-background:#4b3266;}
+.course_card[data-grade-band="a-plus"]{
+    border-color:transparent;
+    background:linear-gradient(135deg,#523044,#4d4228,#27463f,#453560) padding-box,
+               linear-gradient(135deg,#ff91b3,#ffdf89,#87edc1,#b8afff) border-box;
+}
+/* 左上角的板块徽标（Preview 只有一个“数”，这里四个板块各一色） */
+.math_badge{
+    position:absolute;
+    top:4px;
+    left:4px;
+    display:inline-grid;
+    place-items:center;
+    box-sizing:border-box;
+    width:1.35em;
+    height:1.35em;
+    border:1px solid #5db588;
+    border-radius:50%;
+    background:#142d23;
+    color:#a1f1bb;
+    font-size:.85em;
+    font-weight:700;
+    line-height:1;
+}
+.math_badge.badge_mat{border-color:#5db588;background:#142d23;color:#a1f1bb;}
+.math_badge.badge_phy{border-color:#5c8fc0;background:#131f2c;color:#a8ccf5;}
+.math_badge.badge_pro{border-color:#b08f57;background:#2a2318;color:#ffd79a;}
+.math_badge.badge_lib{border-color:#8b7bb0;background:#211a2c;color:#cbb7f5;}
+.zoomed-out .course_card .card_track,
+.zoomed-out .course_card .card_state,
+.zoomed-out .course_card .math_badge{visibility:hidden;}
+.course_detail{
+    margin-top:8px;
+    padding:8px 10px;
+    min-height:64px;
+    font-size:13px;
+    line-height:1.6;
+    color:#d6dee8;
+    white-space:pre-line;
+    background:#20262f;
+    border:1px solid #39424e;
+    border-radius:5px;
+}
+
+/* ---------- 选课页 ---------- */
+#pick_page_head{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:4px;
+    color:aliceblue;
+}
+#pick_head.bad{color:#FF6B6B;}
+#pick_hint{
+    font-size:12px;
+    color:#9aa5b3;
+    line-height:1.5;
+    margin-bottom:10px;
+}
+#pick_list{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+.pick_row{
+    display:grid;
+    grid-template-columns:minmax(120px,1.2fr) minmax(150px,1.6fr) auto;
+    align-items:center;
+    column-gap:10px;
+    padding:6px 8px;
+    border:1px solid #3a4350;
+    border-radius:4px;
+    background:#22282f;
+    cursor:pointer;
+}
+.pick_row:hover{background:#2a313a;}
+.pick_row.on{
+    border-color:#6FAEE4;
+    background:#20303f;
+}
+.pick_row.blocked{opacity:.5;cursor:not-allowed;}
+.pick_name{font-size:14px;color:#e6eef8;}
+.pick_meta{font-size:12px;color:#94a2b3;}
+.pick_why{font-size:11px;color:#7fd0a0;text-align:right;white-space:nowrap;}
+.pick_why.bad{color:#FF9B7A;}
+.pick_empty{font-size:13px;color:#888;padding:10px 0;}
+#pick_actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:12px;
+}
+.pick_btn{
+    font-family:inherit;
+    font-size:14px;
+    padding:6px 16px;
+    color:#e8eef6;
+    background:#2b3138;
+    border:1px solid #4a5560;
+    border-radius:4px;
+    cursor:pointer;
+}
+.pick_btn:hover{background:#39414a;}
+.pick_confirm{border-color:#6FAEE4;color:#bfe0ff;}
+.pick_btn.disabled,
+.pick_btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* 右栏宽度 16% 再加 5px 左边框，默认 box-sizing 下总宽会超出视口，数值被切掉半个字 */
+#right_row_content{
+    box-sizing:border-box;
+    padding-right:10px;
+}
+#left_row_content{
+    box-sizing:border-box;
+}
+
+
+/* ============================================================
+   V0.15：选课界面（课程树）与学年总结界面（整页覆盖，不是选项卡）
+   ============================================================ */
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    box-sizing:border-box;
+    background:rgba(7,9,12,.93);
+}
+.overlay.open{display:flex;}
+.ov_panel{
+    width:min(1080px,100%);
+    max-height:100%;
+    display:flex;
+    flex-direction:column;
+    box-sizing:border-box;
+    padding:18px 20px;
+    background:#1b1f26;
+    border:1px solid #3a444f;
+    border-radius:10px;
+}
+.ov_narrow{width:min(680px,100%);}
+.ov_wide{width:min(1180px,100%);}
+.pick_view{height:clamp(420px,62vh,680px);border-radius:8px;overflow:hidden;}
+.ov_head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+}
+.ov_title{font-size:22px;font-weight:bold;color:#e8eef6;}
+.ov_credit{font-size:15px;color:#9fd0f0;}
+.ov_credit.bad{color:#FF6B6B;}
+.ov_hint{font-size:12px;color:#8b97a5;margin:6px 0 12px;line-height:1.6;}
+.tree{flex:1;overflow:auto;padding:6px 4px 10px;}
+.tnode{margin:4px 0;}
+.tchildren{
+    margin-left:26px;
+    padding-left:10px;
+    border-left:1px dashed #34404d;
+}
+.tcard{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:10px;
+    align-items:center;
+    width:100%;
+    box-sizing:border-box;
+    padding:8px 12px;
+    font-family:inherit;
+    font-size:14px;
+    text-align:left;
+    color:#d3dde8;
+    background:#232b36;
+    border:2px solid #46525f;
+    border-radius:8px;
+    cursor:pointer;
+}
+.tcard:hover{border-color:#6f8ba6;}
+.tname{font-weight:bold;}
+.tmeta{font-size:12px;color:#8b97a5;}
+.twhy{font-size:12px;color:#7fb0d8;min-width:120px;text-align:right;}
+.twhy.bad{color:#FF9B7A;}
+.twhy.warn{color:#FFD37A;}
+.tcard.picked{
+    border-color:#6FAEE4;
+    background:#22303d;
+    box-shadow:0 0 0 2px rgba(111,174,228,.25);
+}
+.tcard.passed{
+    border-color:#7FE0A8;
+    background:#1e2b26;
+    color:#cfe9db;
+}
+.tcard.blocked{opacity:.6;}
+.ov_actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:12px;
+}
+.ov_btn{
+    font-family:inherit;
+    font-size:14px;
+    padding:6px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    color:#dcdcdc;
+    background:#2b3138;
+    border:1px solid #4a5560;
+}
+.ov_btn:hover{background:#39414a;}
+.ov_primary{background:#2f6ea8;border-color:#4b8fc9;color:#fff;}
+.ov_primary:hover{background:#3a82c2;}
+.ov_btn.disabled,.ov_btn:disabled{opacity:.45;cursor:not-allowed;}
+.sum_body{overflow:auto;font-size:14px;color:#cfd8e3;}
+.sum_line{white-space:pre-line;line-height:1.8;margin-bottom:12px;}
+.sum_table{border-top:1px solid #34404d;}
+.sum_row{
+    display:grid;
+    grid-template-columns:1fr 70px 70px;
+    gap:8px;
+    padding:6px 2px;
+    border-bottom:1px solid #262e38;
+}
+.sum_grade{font-weight:bold;color:#9fd0f0;}
+.sum_lv{color:#8b97a5;text-align:right;}
+.course_empty{padding:28px 8px;color:#8b97a5;font-size:14px;}
+.exam_board_cur{border-color:#6FAEE4;}
+
+/* ============================================================
+   V0.16 资源栏改造
+   ============================================================ */
+
+/* ---------- 智力（数值 + 经验条） ---------- */
+#intel_panel{
+    margin-top:12px;
+    padding-top:10px;
+    border-top:1px solid #2c2c2c;
+}
+#intel_panel .intel_top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:6px;
+}
+#intel_panel .intel_name{
+    font-size:14px;
+    color:#d8d8d8;
+}
+#intel_panel .intel_value{
+    font-size:17px;
+    font-weight:bold;
+    color:#B7A6FF;
+}
+#intel_panel .intel_track{
+    position:relative;
+    height:8px;
+    border-radius:4px;
+    background:#232a36;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+    overflow:hidden;
+}
+#intel_panel .intel_fill{
+    width:0;
+    height:100%;
+    border-radius:4px;
+    background:linear-gradient(90deg,#6c5bd8,#b7a6ff);
+    transition:width .25s linear;
+}
+#intel_panel .intel_sub{
+    margin-top:4px;
+    font-size:11px;
+    text-align:right;
+    color:#8a8a8a;
+}
+
+/* ---------- 顶部逐字文本框（text.js 生成 #text_stage，挂在 body 上） ---------- */
+#text_stage{
+    position:fixed;
+    top:76px;
+    left:50%;
+    transform:translate(-50%,-10px);
+    width:min(720px,64%);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .28s ease, transform .28s ease;
+    z-index:950;
+}
+#text_stage.on{
+    opacity:1;
+    transform:translate(-50%,0);
+    pointer-events:auto;
+    cursor:pointer;
+}
+#text_stage .ts_box{
+    padding:11px 16px 12px;
+    border:1px solid #3d5a80;
+    border-radius:8px;
+    background:rgba(10,16,26,.92);
+    box-shadow:0 6px 24px rgba(0,0,0,.55);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+}
+#text_stage .ts_speaker{
+    font-size:11px;
+    letter-spacing:.14em;
+    color:#6FAEE4;
+    margin-bottom:3px;
+}
+#text_stage .ts_body{
+    font-size:15px;
+    line-height:1.8;
+    color:#e8eef6;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+#text_stage .ts_caret{
+    display:inline-block;
+    width:7px;
+    height:1.05em;
+    margin-left:2px;
+    vertical-align:-.15em;
+    background:#6FAEE4;
+    animation:ts_blink 1s steps(1) infinite;
+}
+#text_stage .ts_done .ts_caret{display:none;}
+@keyframes ts_blink{
+    0%,49%{opacity:1;}
+    50%,100%{opacity:0;}
+}
+/* 智力提示：紫色调，跟资源栏的智力颜色对上 */
+#text_stage.ts_intel .ts_box{border-color:#5b4bc4;}
+#text_stage.ts_intel .ts_speaker{color:#B7A6FF;}
+
+@media (max-width:1100px){
+    #text_stage{width:86%;}
+}
+
+/* ---------- 课程视图顶部的“说话”空间（text.js 默认在这里逐字播放） ----------
+   文字在 #course_text 里用 flex 居中，每加一个字整句重新居中，
+   于是观感是“从中间向两边展开”。这里没有光标元素。
+   ★ 想改这块空间的高度/字号，就改下面的 height、font-size。 */
+.course_text{
+    position:relative;
+    box-sizing:border-box;
+    height:118px;
+    margin:14px 10px 0;
+    padding:12px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(90,130,180,.22);
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(16,28,44,.55), rgba(12,20,32,.22));
+    overflow:hidden;
+    opacity:0;
+    transition:opacity .3s ease;
+}
+.course_text.on{opacity:1;cursor:pointer;}
+.course_text .ct_inner{width:100%;display:flex;flex-direction:column;align-items:center;}
+.course_text .ct_speaker{font-size:12px;letter-spacing:.16em;color:#6FAEE4;margin-bottom:6px;}
+.course_text .ct_line{display:flex;justify-content:center;width:100%;}
+.course_text .ct_text{
+    font-size:23px;
+    line-height:1.55;
+    color:#eaf2ff;
+    text-align:center;
+    white-space:pre-wrap;
+    word-break:break-word;
+    text-shadow:0 2px 12px rgba(0,0,0,.6);
+}
+#course_text.ct_intel .ct_text,
+#course_text.ts_intel .ct_text{color:#D8CEFF;}
+#course_text.ct_intel .ct_speaker,
+#course_text.ts_intel .ct_speaker{color:#B7A6FF;}
+
+@media (max-width:1100px){
+    .course_text{height:104px;padding:10px 4%;}
+    .course_text .ct_text{font-size:19px;}
+}
+
+/* ============================================================
+   V0.16 整体排布（方案 A）：顶栏 + 左导航 / 主视图 / 右侧栏
+   ------------------------------------------------------------
+   结构： #global_content > #top_bar + #body_row
+          #body_row > #left_row_content(12%) + #main_content(62%) + #right_row_content(26%)
+   这里全部是“覆盖规则”，放在文件最后以压过上面的绝对定位写法。
+   ============================================================ */
+#global_content{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100vh;
+}
+/* 整页不滚动，滚动条只出现在中间/右栏内部（body 默认有 8px margin，会撑出滚动条） */
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:hidden;
+}
+
+/* ---------- 顶栏：时间 / 流速 / 暂停 / 倒计时 + 资源弧度 ---------- */
+#top_bar{
+    flex:0 0 64px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    box-sizing:border-box;
+    padding:0 16px;
+    background-color:#2b2b2b;
+    border-bottom:3px solid white;
+}
+#overall_satistics{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:15px;
+    white-space:nowrap;
+}
+#overall_satistics .top_sep{color:#6b6b6b;}
+#overall_satistics .top_spd{color:#cfe4ff;}
+#pause_button{
+    margin-top:0;
+    padding:2px 14px;
+    font-size:14px;
+}
+#exam_countdown_line{color:#ffd9a0;}
+
+/* 顶栏右侧：资源四项横排 + 智力横排 */
+#top_resources{
+    display:flex;
+    flex-wrap:wrap;              /* 允许换行：第一行放基础资源，第二行放限时效果 */
+    align-items:center;
+    justify-content:flex-end;
+    gap:2px 18px;
+}
+/* 第一行永远是基础资源（科气/精力/情绪/压力 + 智力），第二行才是咖啡/褪黑素这类剩余时间 */
+#top_resources #resource_rows{order:1;}
+#top_resources #intel_panel{order:2;}
+#top_resources #buff_bar{order:3;}
+#top_resources #resource_rows{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-top:0;
+}
+#top_resources .res_row{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    padding:0;
+    border-bottom:none;
+}
+#top_resources .res_name{font-size:14px;}
+#top_resources .res_value{font-size:16px;}
+#top_resources .res_rate{font-size:11px;color:#8a8a8a;}
+#top_resources #intel_panel{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:0;
+    padding-top:0;
+    border-top:none;
+}
+#top_resources #intel_panel .intel_top{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    margin-bottom:0;
+}
+#top_resources #intel_panel .intel_track{
+    width:86px;
+    height:8px;
+}
+#top_resources #intel_panel .intel_sub{
+    margin-top:0;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+/* ---------- 主体三栏 ---------- */
+#body_row{
+    flex:1 1 auto;
+    display:flex;
+    width:100%;
+    min-height:0;
+}
+#left_row_content{
+    position:relative;
+    left:auto;
+    top:auto;
+    right:auto;
+    width:12%;
+    height:auto;
+    box-sizing:border-box;
+    border-right:3px solid white;
+    background-color:#303030;
+}
+#tab_change_buttons{
+    position:static;
+    top:auto;
+    left:auto;
+    right:auto;
+    width:100%;
+    height:auto;
+    box-sizing:border-box;
+    border-top:none;
+    background-color:transparent;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    padding:18px 10px;
+}
+#tab_change_buttons .tab_button{
+    width:100%;
+    height:46px;
+    box-sizing:border-box;
+    font-size:22px;
+    text-align:center;
+    border-radius:4px;
+}
+#main_content{
+    position:relative;
+    left:auto;
+    top:auto;
+    width:62%;
+    height:auto;
+    min-height:0;
+    box-sizing:border-box;
+    padding:10px 12px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+/* 说话区在最上面，所有选项卡共用；下面才是各自的页面内容 */
+#main_content > #course_text{
+    flex:0 0 auto;
+    margin:0 0 6px;
+}
+#main_content > div[id$="_content"]{
+    flex:1 1 auto;
+    min-height:0;
+    overflow:auto;
+}
+#right_row_content{
+    position:relative;
+    left:auto;
+    top:auto;
+    right:auto;
+    width:26%;
+    height:auto;
+    box-sizing:border-box;
+    padding:12px 12px 12px 14px;
+    border-left:3px solid white;
+    background-color:#303030;
+    overflow:auto;
+}
+#right_row_content #status_board{
+    margin-top:0;
+    padding-top:0;
+    border-top:none;
+}
+/* 设置页的按钮是 absolute 定位，锚点必须是设置页自己，否则会压到顶部说话区 */
+#settings_content{
+    position:relative;
+    padding-top:8px;
+}
+#course_detail_host{margin-top:14px;}
+#course_detail_host .course_detail{margin-top:0;}
+
+@media (max-width:1280px){
+    #top_bar{
+        flex:0 0 auto;
+        min-height:64px;
+        flex-wrap:wrap;
+        gap:8px 16px;
+        padding:6px 12px;
+    }
+    #main_content{width:60%;}
+    #right_row_content{width:28%;}
+    #left_row_content{width:12%;}
+    #tab_change_buttons .tab_button{font-size:18px;height:40px;}
+}
+
+/* ============================================================
+   V0.16 情绪 / 精神稳定度：绿色 buff 状态 + 屏幕特效层
+   ============================================================ */
+/* ★ 正面情绪 buff（绿色）：想换颜色改这里 */
+.status_row.st_buff { color: #4CD97B; }
+.status_row.st_buff.on { text-shadow: 0 0 8px rgba(76,217,123,.35); }
+
+/* ★ 屏幕四周的红色闪烁（情绪崩溃时） */
+#fx_edge { position: fixed; inset: 0; pointer-events: none; z-index: 9600; opacity: 0;
+    box-shadow: inset 0 0 90px 18px rgba(222,36,58,.75), inset 0 0 0 2px rgba(255,70,90,.55);
+    transition: opacity .25s ease; }
+#fx_edge.on { opacity: 1; animation: fx_edge_pulse 1s ease-in-out infinite; }
+@keyframes fx_edge_pulse { 0%, 100% { opacity: 1; } 50% { opacity: .30; } }
+
+/* ★ 黑屏层（崩溃 / 结局剧情） */
+#fx_black { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none;
+    z-index: 9700; transition: opacity 1.2s ease; }
+#fx_black.on { opacity: 1; }
+/* 黑屏时把逐字文本框提到黑幕上面，剧情才看得见 */
+body.fx_blackout #text_stage { z-index: 9750; }
+body.fx_blackout #tps_autosave { opacity: 0; pointer-events: none; }
+
+/* ★ 结局面板（黑屏之上的失败交代 + “重来”按钮） */
+#fx_end{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;
+    background:rgba(0,0,0,.55);opacity:0;transition:opacity .45s ease;}
+#fx_end.on{opacity:1;}
+#fx_end .fx_end_box{max-width:560px;padding:26px 30px;text-align:center;color:#e8eef6;}
+.fx_end_title{font-size:25px;letter-spacing:.22em;margin-bottom:16px;color:#FF6B78;}
+.fx_end_line{font-size:15px;line-height:1.95;margin:6px 0;color:#c9d4e2;}
+.fx_end_btn{margin-top:24px;padding:9px 34px;font-size:16px;letter-spacing:.16em;color:#e8eef6;
+    background:transparent;border:1px solid #6FAEE4;border-radius:4px;cursor:pointer;
+    transition:background .2s ease,color .2s ease;}
+.fx_end_btn:hover{background:#6FAEE4;color:#0b1622;}
+/* ============================================================
+   V0.16 剧情页（src/story.js 生成 #story_overlay）
+   ★ 想改字号/颜色/间距，就在这一段里改
+   ============================================================ */
+#story_overlay{
+    position:fixed; inset:0; z-index:99990;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(130% 100% at 50% 40%, #12161d 0%, #07090c 60%, #000 100%);
+    color:#E9EEF6;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+    opacity:0; pointer-events:none;
+    transition:opacity .6s ease;
+}
+#story_overlay.on{opacity:1; pointer-events:auto;}
+/* 演出期间把主界面藏起来，避免边缘漏出来 */
+html.story_active #global_content{visibility:hidden;}
+
+#story_overlay .sp_stage{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:8vh 7vw;
+}
+#story_overlay .sp_title{
+    font-size:12px; letter-spacing:.42em; color:#6b7484;
+    margin-bottom:22px;
+}
+#story_overlay .sp_lines{
+    display:flex; flex-direction:column; align-items:center; gap:.45em;
+    max-width:min(1040px,94vw); text-align:center;
+}
+/* ★ 每一句的字号：改这里的 font-size */
+#story_overlay .sp_line{
+    font-size:clamp(16px,1.62vw,27px);
+    line-height:1.95; letter-spacing:.06em; color:#DCE4F0;
+    opacity:0; transform:translateY(8px);
+    transition:opacity .5s ease, transform .5s ease;
+    text-shadow:0 0 22px rgba(110,165,240,.10);
+    min-height:1.9em;
+}
+#story_overlay .sp_line.on{opacity:1; transform:none;}
+#story_overlay .sp_buttons{
+    display:flex; gap:16px; margin-top:34px;
+    opacity:0; pointer-events:none; transition:opacity .35s ease;
+}
+#story_overlay .sp_buttons.on{opacity:1; pointer-events:auto;}
+/* ★ 剧情页按钮的样式 */
+#story_overlay .sp_button{
+    padding:9px 30px; font-size:15px; letter-spacing:.18em;
+    color:#E9EEF6; background:transparent;
+    border:1px solid rgba(150,185,235,.55); border-radius:3px;
+    cursor:pointer;
+    transition:background .2s ease, box-shadow .2s ease;
+}
+#story_overlay .sp_button:hover{
+    background:rgba(111,174,228,.18);
+    box-shadow:0 0 18px rgba(111,174,228,.25);
+}
+/* ============================================================
+   V0.17：课程图下方（学习模式 / 休息 / 冥想 / 背包）
+   ============================================================ */
+.study_modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 4px 0;
+}
+.mode_btn {
+    padding: 4px 14px;
+    font-size: 14px;
+    color: #cfd8e3;
+    background: #232a36;
+    border: 1px solid #3c4657;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.mode_btn:hover { background: #2c3543; }
+.mode_btn.on {
+    color: #0d1520;
+    background: #8fd3ff;
+    border-color: #8fd3ff;
+    font-weight: bold;
+}
+.mode_btn.locked { opacity: .35; cursor: not-allowed; }
+
+.act_btn {
+    margin-left: 8px;
+    padding: 4px 14px;
+    font-size: 14px;
+    color: #d8e6f2;
+    background: #1e2a3a;
+    border: 1px solid #3f5a75;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.act_btn:hover { background: #26364a; }
+
+.inventory_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 4px 0;
+    min-height: 22px;
+}
+.inv_item {
+    padding: 3px 12px;
+    font-size: 13px;
+    color: #e8f2ff;
+    background: #24384a;
+    border: 1px solid #45607a;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.inv_item:hover { background: #2e4a63; }
+.inv_empty { font-size: 12px; color: #7b8794; }
+
+/* ============================================================
+   V0.17：睡觉界面（黑屏 + 大圆环 + 三个 Z 斜向上 + 进度）
+   ============================================================ */
+#rest_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9720;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .9s ease;
+}
+#rest_overlay.on { opacity: 1; pointer-events: auto; }
+
+.rest_ring {
+    position: relative;
+    width: min(48vh, 460px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+}
+.rest_ring_fill {
+    --p: 0;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    /* +1.2% 让环的首尾叠一点，避免收尾处出现一条缝 */
+    background: conic-gradient(#7fd4ff calc(var(--p) * 1% + 1.2%), rgba(255,255,255,.08) 0);
+    transition: background .2s linear;
+}
+.rest_ring_hole {
+    position: absolute;
+    inset: 6.5%;
+    border-radius: 50%;
+    background: #060a10;
+    box-shadow: inset 0 0 40px rgba(110,200,255,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* 冥想时中间的竖条（代替三个 Z），条的高度 = 压力百分比 */
+.rest_bar {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    width: 16%;
+    height: 50%;
+    transform: translateX(-50%);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, .5);
+    overflow: hidden;
+}
+.rest_bar_fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    background: linear-gradient(180deg, #ffd9a3, #ff9d3f);
+    box-shadow: 0 0 18px rgba(255, 170, 80, .35);
+    transition: height .2s linear;
+}
+/* 环里面那行字（冥想时显示压力），放在竖条上方，避免重叠 */
+.rest_inner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13%;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    color: #ffd9a3;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(255,170,80,.45);
+}
+#rest_overlay.meditate .rest_bar { display: block; }
+#rest_overlay.meditate .rest_zzz { display: none; }
+
+.rest_zzz {
+    position: relative;
+    width: 70%;
+    height: 70%;
+}
+.rest_zzz span {
+    position: absolute;
+    color: #e2f4ff;
+    font-weight: bold;
+    text-shadow: 0 0 18px rgba(120, 210, 255, .55);
+    animation: zzz_float 2.4s ease-in-out infinite;
+}
+.rest_zzz span:nth-child(1) { font-size: 34px; left: 16%; bottom: 12%; animation-delay: 0s; }
+.rest_zzz span:nth-child(2) { font-size: 48px; left: 40%; bottom: 32%; animation-delay: .35s; }
+.rest_zzz span:nth-child(3) { font-size: 64px; left: 64%; bottom: 54%; animation-delay: .7s; }
+@keyframes zzz_float {
+    0%, 100% { opacity: .45; transform: translateY(0); }
+    50%      { opacity: 1;   transform: translateY(-10px); }
+}
+.rest_pct {
+    font-size: 34px;
+    font-weight: bold;
+    color: #bfe6ff;
+    letter-spacing: 2px;
+}
+.rest_hint {
+    font-size: 14px;
+    color: #7f93a6;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   V0.17：商城（预付天数 / 消耗品）与升级页
+   ============================================================ */
+.shop_buys { display: flex; gap: 4px; justify-content: flex-end; }
+.shop_buy_btn {
+    padding: 2px 8px;
+    font-size: 12px;
+    color: #d8e6f2;
+    background: #22303f;
+    border: 1px solid #3f5a75;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.shop_buy_btn:hover:enabled { background: #2d4257; }
+.shop_buy_btn:disabled { opacity: .35; cursor: not-allowed; }
+.shop_free_btn { margin-left: 4px; }
+.shop_held { font-size: 12px; color: #9fd9ff; white-space: nowrap; }
+
+#upgrade_content { padding: 4px 8px; }
+#upgrade_intro { margin: 10px 0 14px; font-size: 13px; color: #93a4b5; line-height: 1.7; }
+.upg_head, .upg_row {
+    display: grid;
+    grid-template-columns: 1.1fr 2.4fr .8fr 1.5fr;
+    align-items: center;
+    column-gap: 10px;
+    padding: 8px 6px;
+}
+.upg_head {
+    font-size: 13px;
+    color: #93a4b5;
+    border-bottom: 1px solid #37404b;
+}
+.upg_row { border-bottom: 1px solid #262d36; }
+.upg_name { font-size: 16px; font-weight: bold; color: #e5eef8; }
+.upg_desc { font-size: 12px; color: #93a4b5; line-height: 1.5; }
+.upg_lv { font-size: 13px; color: #b7a6ff; text-align: center; }
+.upg_buy { text-align: right; }
+.upg_btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    color: #0d1520;
+    background: #8fd3ff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.upg_btn:disabled { background: #3a4453; color: #8b98a6; cursor: not-allowed; }
+
+/* ============================================================
+   V0.17：难度选择（欢迎页 / 每次轮回重开）
+   ============================================================ */
+#diff_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 7, 12, .95);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+#diff_overlay.on { opacity: 1; }
+.diff_panel { width: min(1080px, 92vw); }
+.diff_title {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    color: #eaf4ff;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+.diff_sub {
+    font-size: 13px;
+    color: #8fa2b5;
+    text-align: center;
+    margin-bottom: 24px;
+}
+.diff_cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+.diff_card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 16px;
+    text-align: left;
+    color: #d9e6f2;
+    background: #111a24;
+    border: 1px solid #2f3d4d;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .15s;
+}
+.diff_card:hover { border-color: #8fd3ff; background: #16222f; transform: translateY(-2px); }
+.diff_card.on { border-color: #b7a6ff; box-shadow: 0 0 0 1px #b7a6ff inset; }
+.diff_name { font-size: 20px; font-weight: bold; }
+.diff_desc { font-size: 12px; color: #9aa9b8; line-height: 1.6; min-height: 56px; }
+.diff_nums { font-size: 11px; color: #7f93a6; line-height: 1.7; }
+
+@media (max-width: 900px) {
+    .diff_cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 睡觉时把右下角的 TPS / 自动保存小面板藏起来 */
+body.sleeping #tps_autosave { opacity: 0; pointer-events: none; }
+
+
+/* ============================================================
+   V0.17：成就弹窗（要盖在结局面板 #fx_end 之上）与毕业跳转按钮
+   ============================================================ */
+body:has(#fx_end.on) #text_stage { z-index: 9850; }
+#text_stage.ts_ach .ts_box { border-color: #ffd75e; }
+#text_stage.ts_ach .ts_speaker { color: #ffd75e; }
+#grad_jump { border-color: #ffd75e; color: #ffe9a8; }
+
+/* ============================================================
+   V0.17.1 布局微调：把课程图高度收一点，保证下方按钮行与背包条都在可视区内
+   ============================================================ */
+#family_content .course_viewport{ height: clamp(260px, 42vh, 540px); }
+.inv_label{
+    display:inline-flex; align-items:center;
+    font-size:12px; color:#8fb6d6; letter-spacing:1px;
+    margin-right:2px;
+}
+.inventory_bar{ align-items:center; }
+
+
+/* ============================================================
+   V0.18 顶部「限时效果」小条（咖啡 / 褪黑素 / 宿醉）
+   由 display.js 的 render_buffs() 生成 .buff_chip
+   ============================================================ */
+#buff_bar{display:flex;gap:6px;align-items:center;flex:0 0 100%;justify-content:flex-end;margin:2px 0 0;}
+#buff_bar:empty{display:none}
+.buff_chip{font-size:12px;padding:1px 7px;border-radius:9px;background:#3a3350;border:1px solid #6c5bd8;color:#d9d2ff;white-space:nowrap}
+.buff_chip b{color:#b7a6ff;font-weight:700}
+
+/* ===== 难度选择：底部「开学」按钮 ===== */
+.diff_start_bar{display:flex;justify-content:center;margin-top:18px;}
+.diff_start{font-size:20px;font-weight:bold;letter-spacing:6px;padding:10px 46px;color:#0b1620;background:linear-gradient(180deg,#9be2ff,#5fb7e8);border:2px solid #cfeeff;border-radius:6px;cursor:pointer;box-shadow:0 0 16px rgba(120,200,255,.35);transition:transform .15s, box-shadow .15s;}
+.diff_start:hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(120,200,255,.6);}
+.diff_start:disabled{opacity:.6;cursor:default;}
+
+/* ── 镜像翻转：稳定度 <=6 时按概率触发（effects.js 的 mirror_tick） ── */
+html.mirror { transform: scaleX(-1); }
+/* 剧情相关 / 需要阅读的界面做一次反向翻转，保持正向可读 */
+html.mirror :is(#pick_overlay, #diff_overlay, #story_overlay, #text_stage,
+                #dev_panel, #fx_end, #welcome_overlay, #tps_autosave) {
+    transform: scaleX(-1);
+}
+
+/* V0.18-dev7：商城一次性物品并进消耗品列表后的小标题 */
+.item_head_sub { margin-top: 12px; padding-top: 8px; border-top: 1px solid #3a3a3a; }
