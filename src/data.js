@@ -1162,7 +1162,7 @@ function mood_zone(v) {
     //
     //   ★ 不要在这里手写剧情。剧情写在项目根目录的「剧情_示例.txt」，
     //     改完在项目根目录跑一次：
-    //         node .chatecnu-work/tools/txt2events.js
+    //         node chatecnu-work/tools/txt2events.js
     //     会自动生成 src/events.js（本文件只是把它取过来用）。
     //
     //   trigger.on      : "study"（学习时每秒判定）/"rest"（睡觉、冥想时每秒判定）
@@ -1184,7 +1184,7 @@ function mood_zone(v) {
     //   endings         : 'A' / 'A_bad' / 'B' / 'B_bad' / 'C' / 'C_bad' 结尾句
     // ============================================================
     // 随机事件（剧情）。数据在 src/events.js，由「剧情_示例.txt」经
-    // .chatecnu-work/tools/txt2events.js 生成——改剧情请改 txt，不要改这里。
+    // chatecnu-work/tools/txt2events.js 生成——改剧情请改 txt，不要改这里。
     const EVENTS = (window.USTC_EVENTS || []);
     window.USTC_DATA = {
         TERM_NAME, YEAR_NAME,

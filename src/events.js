@@ -1,6 +1,6 @@
-// 本文件由 .chatecnu-work/tools/txt2events.js 从「剧情_示例.txt」自动生成，不要手改。
+// 本文件由 chatecnu-work/tools/txt2events.js 从「剧情_示例.txt」自动生成，不要手改。
 // 改剧情：编辑 剧情_示例.txt，然后在项目根目录跑
-//   node .chatecnu-work/tools/txt2events.js
+//   node chatecnu-work/tools/txt2events.js
 (function () {
     window.USTC_EVENTS = [
         {
