@@ -8,8 +8,9 @@
 //   强制结局 · 清成绩 · 解锁商城 · 存 / 读 / 重置存档
 //
 // · 只改 USTC.player 里的字段，存档格式完全不变，导出的存档照样读得回来
+// · 默认不开启：在设置的「硬重置」弹窗中输入 Sayuki2026 后开启（刷新仍保持，直到真正硬重置清空存档）
 // · 不想要了：删掉 index.html 里 src/devtool.js 那一行 <script> 即可
-// · F2 显示 / 隐藏；地址栏加 ?nodev 则这一次不自动显示
+// · F2 显示 / 隐藏（开启后可用）；地址栏加 ?nodev 则这一次不自动显示
 // · 控制台也能直接用：USTC.dev.setLv("数学分析", 70) 之类
 // ============================================================
 
@@ -18,12 +19,19 @@
         console.error("[DEV] USTC 还没建好：devtool.js 必须放在 main.js / display.js 之后");
         return;
     }
-    if(window.USTC.dev) return;//防止重复加载
+    if(window.USTC.dev || window.USTC.enable_dev) return;//防止重复加载
 
     const U = window.USTC;
     const MPD = 1440;
+    const LS_ENABLED = "USTC_Dev_Enabled";
     const LS_COLLAPSED = "USTC_Dev_Panel_Collapsed";
     const LS_VISIBLE = "USTC_Dev_Panel_Visible";
+    let devEnabled = false;
+
+    function isEnabled(){
+        if(devEnabled) return true;
+        try{ return localStorage.getItem(LS_ENABLED) === "1"; }catch(e){ return false; }
+    }
 
     // ---------- 读写 player ----------
     // 读档 / 轮回会整个替换 USTC.player，所以这里每次都现取，绝不缓存引用。
@@ -241,8 +249,6 @@
         location.reload();
     };
     api.refresh = refresh;
-
-    U.dev = api;
 
     // ---------- 界面 ----------
     const ui = {};
@@ -654,9 +660,10 @@
         setVisible(ui.root.style.display === "none");
     }
 
-    //F2 显示 / 隐藏（游戏里没有别的键盘操作，不会冲突）
+    //F2 显示 / 隐藏（开启 DEV 后才响应，游戏里没有别的键盘操作，不会冲突）
     window.addEventListener("keydown", (ev)=>{
         if(ev.key === "F2"){
+            if(!isEnabled()) return;
             ev.preventDefault();
             toggleVisible();
         }
@@ -682,9 +689,24 @@
         setInterval(refresh, 200);
     }
 
-    if(document.readyState === "loading"){
-        document.addEventListener("DOMContentLoaded", init);
-    }else{
+    function tryInit(){
+        if(!isEnabled()) return;
+        U.dev = api;
         init();
+    }
+
+    function enable(){
+        devEnabled = true;
+        try{ localStorage.setItem(LS_ENABLED, "1"); }catch(e){}
+        U.dev = api;
+        init();
+        setVisible(true);
+    }
+    U.enable_dev = enable;
+
+    if(document.readyState === "loading"){
+        document.addEventListener("DOMContentLoaded", tryInit);
+    }else{
+        tryInit();
     }
 })();

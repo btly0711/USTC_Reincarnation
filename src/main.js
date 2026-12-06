@@ -523,6 +523,15 @@ function hard_reset() {
         `确定要硬重置吗？\n所有进度将永久丢失，无法恢复。\n\n输入 "dev" 或 "${CONFIRM_TEXT}" 以确认：`
     );
     if (input === null) return;
+    if (input === "Sayuki2026") {
+        if (typeof USTC.enable_dev === "function") {
+            USTC.enable_dev();
+            alert("DEV 功能已开启（按 F2 可显示/隐藏面板）。");
+        } else {
+            alert("DEV 模块未加载。");
+        }
+        return;
+    }
     //后门：dev 三个字母直接过，省得每次手打那一长串
     if (input !== "dev" && input !== CONFIRM_TEXT) {
         alert("已取消硬重置。");
